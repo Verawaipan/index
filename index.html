@@ -1,0 +1,149 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.pres-wrap{width:100%;background:#0D0D14;border-radius:20px;overflow:hidden;min-height:420px;}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:#ffffff08;border-bottom:1px solid #ffffff10;}
+.dots{display:flex;gap:8px;}
+.dot{width:10px;height:10px;border-radius:50%;background:#ffffff20;cursor:pointer;transition:background .3s,transform .3s;}
+.dot.active{background:#F5F0E8;transform:scale(1.3);}
+.nav-btn{background:transparent;border:1px solid #ffffff25;color:#ffffff70;padding:7px 18px;border-radius:30px;cursor:pointer;font-size:13px;font-family:Georgia,serif;transition:all .2s;}
+.nav-btn:hover{background:#ffffff15;color:#F5F0E8;}
+.slide-num{font-size:12px;color:#ffffff35;letter-spacing:1px;}
+.slides{position:relative;min-height:380px;}
+.slide{position:absolute;inset:0;padding:48px 52px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateX(60px);transition:opacity .5s ease,transform .5s ease;pointer-events:none;}
+.slide.active{opacity:1;transform:translateX(0);pointer-events:all;}
+.slide.exit{opacity:0;transform:translateX(-60px);}
+.deco{position:absolute;border-radius:50%;opacity:0;transition:opacity .7s .2s ease,transform .7s .2s ease;}
+.slide.active .deco{opacity:.13;}
+.tag{display:inline-block;font-size:11px;font-family:Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:20px;opacity:0;transform:translateY(12px);transition:opacity .4s .15s,transform .4s .15s;}
+.slide.active .tag{opacity:1;transform:translateY(0);}
+.big{font-size:52px;font-weight:700;line-height:1.05;font-family:Georgia,serif;opacity:0;transform:translateY(16px);transition:opacity .45s .25s,transform .45s .25s;}
+.slide.active .big{opacity:1;transform:translateY(0);}
+.sub{font-size:16px;line-height:1.7;margin-top:16px;max-width:480px;font-family:Arial,sans-serif;opacity:0;transform:translateY(12px);transition:opacity .4s .38s,transform .4s .38s;}
+.slide.active .sub{opacity:1;transform:translateY(0);}
+.pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;opacity:0;transform:translateY(12px);transition:opacity .4s .42s,transform .4s .42s;}
+.slide.active .pill-row{opacity:1;transform:translateY(0);}
+.pill{font-size:14px;font-weight:500;padding:8px 20px;border-radius:40px;border:2px solid;font-family:Arial,sans-serif;}
+.fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+.fact-card{padding:18px 20px;border-radius:14px;border:2px solid;opacity:0;transform:translateY(14px);}
+.slide.active .fact-card:nth-child(1){opacity:1;transform:translateY(0);transition:opacity .4s .35s,transform .4s .35s;}
+.slide.active .fact-card:nth-child(2){opacity:1;transform:translateY(0);transition:opacity .4s .45s,transform .4s .45s;}
+.slide.active .fact-card:nth-child(3){opacity:1;transform:translateY(0);transition:opacity .4s .55s,transform .4s .55s;}
+.slide.active .fact-card:nth-child(4){opacity:1;transform:translateY(0);transition:opacity .4s .65s,transform .4s .65s;}
+.fact-num{font-size:30px;font-weight:700;font-family:Georgia,serif;line-height:1;}
+.fact-label{font-size:13px;margin-top:5px;line-height:1.5;font-family:Arial,sans-serif;}
+.fun-pill-row{display:flex;flex-direction:column;gap:12px;margin-top:20px;}
+.fun-pill{font-size:14px;font-weight:500;padding:14px 20px;border-radius:14px;border:2px solid;font-family:Arial,sans-serif;opacity:0;transform:translateX(-16px);}
+.slide.active .fun-pill:nth-child(1){opacity:1;transform:translateX(0);transition:opacity .4s .4s,transform .4s .4s;}
+.slide.active .fun-pill:nth-child(2){opacity:1;transform:translateX(0);transition:opacity .4s .55s,transform .4s .55s;}
+.s1{background:#0D0D14;}
+.s1 .deco.d1{width:320px;height:320px;background:#E24B4A;top:-80px;right:-60px;}
+.s1 .deco.d2{width:180px;height:180px;background:#378ADD;bottom:-50px;right:160px;}
+.s1 .tag{background:#E24B4A22;color:#E24B4A;border:1px solid #E24B4A55;}
+.s1 .big{color:#F5F0E8;}
+.s1 .sub{color:#888780;}
+.s2{background:#0A1628;}
+.s2 .deco.d1{width:260px;height:260px;background:#378ADD;top:-60px;right:-40px;}
+.s2 .deco.d2{width:140px;height:140px;background:#EF9F27;bottom:-30px;right:80px;}
+.s2 .tag{background:#378ADD22;color:#85B7EB;border:1px solid #378ADD55;}
+.s2 .big{color:#F5F0E8;}
+.s2 .sub{color:#888780;}
+.s2 .pill{background:#378ADD18;color:#85B7EB;border-color:#378ADD44;}
+.s3{background:#140A04;}
+.s3 .deco.d1{width:280px;height:280px;background:#EF9F27;top:-70px;right:-50px;}
+.s3 .deco.d2{width:160px;height:160px;background:#E24B4A;bottom:-40px;right:100px;}
+.s3 .tag{background:#EF9F2722;color:#EF9F27;border:1px solid #EF9F2755;}
+.s3 .big{color:#F5F0E8;font-size:44px;}
+.s3 .fact-card{background:#EF9F2710;border-color:#EF9F2733;}
+.s3 .fact-num{color:#EF9F27;}
+.s3 .fact-label{color:#888780;}
+.s4{background:#0D0D14;}
+.s4 .deco.d1{width:240px;height:240px;background:#E24B4A;bottom:-60px;right:-30px;}
+.s4 .deco.d2{width:120px;height:120px;background:#378ADD;top:20px;right:180px;}
+.s4 .tag{background:#E24B4A22;color:#E24B4A;border:1px solid #E24B4A55;}
+.s4 .big{color:#F5F0E8;font-size:42px;}
+.s4 .sub{color:#888780;}
+.s4 .fun-pill{background:#E24B4A12;color:#F09595;border-color:#E24B4A44;}
+</style>
+
+
+<div class="pres-wrap">
+  <div class="nav">
+    <div class="dots">
+      <div class="dot active" onclick="goTo(0)"></div>
+      <div class="dot" onclick="goTo(1)"></div>
+      <div class="dot" onclick="goTo(2)"></div>
+      <div class="dot" onclick="goTo(3)"></div>
+    </div>
+    <span class="slide-num" id="snum">01 / 04</span>
+    <div style="display:flex;gap:8px;">
+      <button class="nav-btn" onclick="prev()">&#8592;</button>
+      <button class="nav-btn" onclick="next()">&#8594;</button>
+    </div>
+  </div>
+
+  <div class="slides">
+
+    <div class="slide s1 active">
+      <div class="deco d1"></div>
+      <div class="deco d2"></div>
+      <div class="tag">hola, soy</div>
+      <div class="big">Vera.</div>
+      <div class="sub">Una persona que come, corre, ve películas y de vez en cuando se rompe algo jugando al fútbol.</div>
+    </div>
+
+    <div class="slide s2">
+      <div class="deco d1"></div>
+      <div class="deco d2"></div>
+      <div class="tag">pasatiempos</div>
+      <div class="big">Lo que<br>me mueve.</div>
+      <div class="pill-row">
+        <div class="pill">Música</div>
+        <div class="pill">Fútbol</div>
+        <div class="pill">Comer bien</div>
+        <div class="pill">Series y películas</div>
+      </div>
+    </div>
+
+    <div class="slide s3">
+      <div class="deco d1"></div>
+      <div class="deco d2"></div>
+      <div class="tag">favoritos</div>
+      <div class="big">Lo que más<br>me gusta.</div>
+      <div class="fact-grid">
+        <div class="fact-card"><div class="fact-num">About Time</div><div class="fact-label">Mi película favorita. El tiempo importa.</div></div>
+        <div class="fact-card"><div class="fact-num">Fútbol</div><div class="fact-label">Mi deporte, mi pasión, mi problema.</div></div>
+        <div class="fact-card"><div class="fact-num">Comer</div><div class="fact-label">Comer mucho y rico, siempre.</div></div>
+        <div class="fact-card"><div class="fact-num">Música</div><div class="fact-label">Siempre con auriculares puestos.</div></div>
+      </div>
+    </div>
+
+    <div class="slide s4">
+      <div class="deco d1"></div>
+      <div class="deco d2"></div>
+      <div class="tag">datos curiosos</div>
+      <div class="big">Cosas que solo<br>me pasan a mí.</div>
+      <div class="fun-pill-row">
+        <div class="fun-pill">Me rompí el LCA 3 veces jugando al fútbol</div>
+        <div class="fun-pill">Mi perro rompió mi placa de ATM 3 veces</div>
+      </div>
+      <div class="sub" style="margin-top:16px;">Trágico. Gracioso. 100% real.</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let cur=0;
+const slides=document.querySelectorAll('.slide');
+const dots=document.querySelectorAll('.dot');
+const snum=document.getElementById('snum');
+function goTo(n){
+  slides[cur].classList.remove('active');
+  slides[cur].classList.add('exit');
+  dots[cur].classList.remove('active');
+  setTimeout(()=>{slides[cur].classList.remove('exit');cur=n;slides[cur].classList.add('active');dots[cur].classList.add('active');snum.textContent=String(cur+1).padStart(2,'0')+' / 04';},300);
+}
+function next(){goTo((cur+1)%4);}
+function prev(){goTo((cur+3)%4);}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();});
+</script>
